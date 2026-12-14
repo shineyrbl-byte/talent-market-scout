@@ -32,7 +32,7 @@ THRESHOLDS: dict[str, dict[str, float]] = {
     "NZD": {"hourly": 200, "daily": 1500, "monthly": 15000, "lo": 20000, "hi": 1_000_000},
     "SGD": {"hourly": 200, "daily": 1500, "monthly": 20000, "lo": 15000, "hi": 1_000_000},
     "CHF": {"hourly": 200, "daily": 1500, "monthly": 20000, "lo": 30000, "hi": 1_000_000},
-    "INR": {"hourly": 2000, "daily": 0, "monthly": 100000, "lo": 100000, "hi": 50_000_000},
+    "INR": {"hourly": 2000, "daily": 0, "monthly": 100000, "lo": 100000, "hi": 20_000_000},
     "ZAR": {"hourly": 1000, "daily": 0, "monthly": 100000, "lo": 50000, "hi": 10_000_000},
     "PLN": {"hourly": 300, "daily": 0, "monthly": 40000, "lo": 20000, "hi": 2_000_000},
     "BRL": {"hourly": 300, "daily": 0, "monthly": 40000, "lo": 15000, "hi": 3_000_000},
@@ -42,16 +42,33 @@ THRESHOLDS: dict[str, dict[str, float]] = {
 _TEXT_CUES = [
     ("hourly", re.compile(r"(per|an|/)\s?(hour|hr)\b|hourly", re.I)),
     ("daily", re.compile(r"(per|a|/)\s?day\b|daily rate", re.I)),
-    ("monthly", re.compile(r"(per|a|/)\s?(month|mo)\b|monthly|\bp\.?m\.?\b", re.I)),
-    ("annual", re.compile(r"(per|a|/)\s?(year|annum|yr)\b|annual|\bp\.?a\.?\b|\bLPA\b|\bCTC\b", re.I)),
+    # Note: no bare "p.m." / "p.a." cues: they collide with times ("5 p.m."), "PM" and "PA" job titles.
+    ("monthly", re.compile(r"(per|a|/)\s?(month|mo)\b|monthly", re.I)),
+    ("annual", re.compile(r"(per|a|/)\s?(year|annum|yr)\b|annual|\bLPA\b|\bCTC\b", re.I)),
 ]
 _TO_ANNUAL = {"hourly": HOURS_PER_YEAR, "daily": DAYS_PER_YEAR, "monthly": 12, "annual": 1}
 
 
+def _plausible(annual: float, currency: str) -> bool:
+    t = THRESHOLDS.get(currency)
+    return not t or t["lo"] <= annual <= t["hi"]
+
+
 def detect_period(value: float, currency: str, text: str = "") -> str:
+    """Wording in the ad wins, unless it would give an implausible annual figure
+    (the snippet may mention "monthly" about something other than pay)."""
+    t = THRESHOLDS.get(currency)
     for period, rx in _TEXT_CUES:
         if rx.search(text or ""):
-            return period
+            # a "per month" figure far above any monthly salary is really annual
+            too_big = t and period != "annual" and value >= 3 * t["monthly"]
+            if _plausible(value * _TO_ANNUAL[period], currency) and not too_big:
+                return period
+            break
+    return _period_by_magnitude(value, currency)
+
+
+def _period_by_magnitude(value: float, currency: str) -> str:
     t = THRESHOLDS.get(currency)
     if not t:
         return "annual"
@@ -74,8 +91,7 @@ def annualise(posting: dict, currency: str) -> tuple[float | None, str | None, s
     point = (lo + hi) / 2 if lo and hi else (lo or hi)
     period = detect_period(point, currency, posting.get("description", ""))
     annual = point * _TO_ANNUAL[period]
-    t = THRESHOLDS.get(currency)
-    if t and not (t["lo"] <= annual <= t["hi"]):
+    if not _plausible(annual, currency):
         return None, period, "implausible"
     return annual, period, "ok"
 

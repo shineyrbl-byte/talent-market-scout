@@ -61,7 +61,7 @@ scout/
   runner.py     start / resume helpers shared by the CLI, UI and tests
 run.py          command-line interface
 app.py          Streamlit web UI (handles both pauses)
-tests/          24 offline tests with a scripted fake LLM and a fake Adzuna API
+tests/          26 offline tests with a scripted fake LLM and a fake Adzuna API
 samples/        two real runs (clear and ambiguous)
 WRITEUP.md      one-page write-up
 ```

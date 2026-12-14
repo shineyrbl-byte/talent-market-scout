@@ -27,7 +27,7 @@ def render_markdown(b: MarketBrief) -> str:
                      f"to {fmt_money(band.high, band.currency)} (middle 50%), median "
                      f"{fmt_money(band.median, band.currency)}, from {band.based_on_postings} postings with disclosed pay")
     else:
-        lines.append(f"- **Salary band:** not available")
+        lines.append("- **Salary band:** not recommended (too little disclosed pay)")
     if band.note:
         lines.append(f"  - {band.note}")
     lines.append(f"- **Lead the job description with:** {', '.join(r.lead_skills) or 'n/a'}")

@@ -46,6 +46,13 @@ ALIASES: dict[str, str] = {
     # engineering
     "autocad": "AutoCAD", "auto cad": "AutoCAD", "solidworks": "SolidWorks", "solid works": "SolidWorks",
     "revit": "Revit", "matlab": "MATLAB",
+    # AI / analytics wording variants
+    "ai": "AI", "artificial intelligence": "AI", "a.i.": "AI",
+    "genai": "Generative AI", "gen ai": "Generative AI", "generative ai": "Generative AI",
+    "llm": "LLMs", "llms": "LLMs", "large language models": "LLMs",
+    "analytics": "Data Analytics", "data analytics": "Data Analytics", "data analysis": "Data Analytics",
+    "bi": "Business Intelligence", "business intelligence": "Business Intelligence",
+    ".net": ".NET", "dotnet": ".NET", "dot net": ".NET", "asp.net": ".NET", "net": ".NET",
     # soft skills
     "communication": "Communication", "communication skills": "Communication",
     "stakeholder management": "Stakeholder Management", "problem solving": "Problem Solving",
@@ -56,7 +63,8 @@ _STRIP_SUFFIX = re.compile(r"\s+(skills?|knowledge|experience|programming|langua
 
 
 def canonical(name: str) -> str | None:
-    s = (name or "").strip().strip(".,;:()[]").strip()
+    s = (name or "").strip().strip(",;:()[]").strip()
+    s = s.rstrip(".")  # keep a leading dot (".NET"), drop a trailing full stop
     if not s or len(s) > 60:
         return None
     key = re.sub(r"\s+", " ", s.lower())

@@ -16,7 +16,9 @@ def test_salary_period_detection_and_annualising():
     assert sal.detect_period(90000, "USD") == "annual"
     assert sal.detect_period(60000, "INR") == "monthly"
     assert sal.detect_period(800000, "INR") == "annual"
-    assert sal.detect_period(90000, "USD", "Pay: $90,000 per hour") == "hourly"   # text cue wins
+    assert sal.detect_period(45, "USD", "Pay: $45 per hour") == "hourly"          # text cue
+    assert sal.detect_period(90000, "USD", "Pay: $90,000 per hour") == "annual"   # cue implausible: ignored
+    assert sal.detect_period(150000, "INR", "Rs 1,50,000 per month") == "monthly"
     assert sal.annualise(P(1, 40, 50), "USD")[0] == 45 * 2080
     assert sal.annualise(P(1, 50000, 70000), "INR")[0] == 60000 * 12
 
@@ -84,3 +86,17 @@ def test_grounding_check():
     allowed = {120.0, 0.45, 45.0, 850000.0}
     assert ungrounded_numbers("120 postings, 45% disclose pay, top 5 employers", allowed) == []
     assert ungrounded_numbers("pay rose 37% this year", allowed) == ["37"]
+
+
+def test_misleading_text_cue_falls_back_to_magnitude():
+    # "monthly" in the snippet (e.g. "monthly reports") must not turn 16 L/yr into 1.9 Cr/yr
+    assert sal.detect_period(1600000, "INR", "Prepare monthly reports in Excel") == "annual"
+    assert sal.detect_period(60000, "INR", "Stipend 60,000 per month") == "monthly"
+    assert sal.detect_period(900000, "INR", "Join at 5 p.m. for the PM sync") == "annual"
+
+
+def test_skill_variants_merged():
+    assert canonical("Artificial Intelligence") == canonical("AI") == "AI"
+    assert canonical(".NET") == canonical("dotnet") == ".NET"
+    assert canonical("Analytics") == canonical("data analytics") == "Data Analytics"
+    assert canonical("Python.") == "Python"

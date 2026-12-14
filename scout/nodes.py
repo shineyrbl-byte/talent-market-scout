@@ -552,12 +552,15 @@ def _assemble(req: dict, state: ScoutState, stats: dict, draft: BriefDraft,
         lead = [t["skill"] for t in stats["skills"]["top_skills"][:5]]
 
     n_pay = c["postings_with_pay"]
-    band_note = None
+    low, high, band_note = c["p25"], c["p75"], None
     if n_pay == 0:
         band_note = "No postings disclosed pay; no band can be recommended from this data."
     elif n_pay < analysis.PAY_MEDIUM_N:
-        band_note = f"Only {n_pay} postings disclosed pay: directional only."
-    band = SalaryBand(currency=c["currency"], period=c["period"], low=c["p25"], high=c["p75"],
+        # A quartile range from a handful of ads is noise, so we don't recommend one.
+        low = high = None
+        band_note = (f"Only {n_pay} postings disclosed pay (median {sal.fmt_money(c['median'], c['currency'])}): "
+                     f"too few to recommend a band. Benchmark pay separately before quoting a number.")
+    band = SalaryBand(currency=c["currency"], period=c["period"], low=low, high=high,
                       median=c["median"], based_on_postings=n_pay, note=band_note)
 
     ds = state.get("dedupe_stats") or {"fetched": 0, "duplicates_removed": 0, "irrelevant_removed": 0}
