@@ -1,56 +1,35 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "summary": "The market for Data Analysts in Bangalore displays active hiring across 56 unique employers, totalling 66 postings over the last 30 days. Demand is concentrated primarily in Bangalore, Karnataka, with 25 postings published within the last 7 days. Pay disclosure is thin, with only 4 postings providing salary details.",
+  "summary": "The talent market for Data Analyst roles in Bangalore shows moderate activity with 61 total postings from 54 unique employers. Pay disclosure is thin with only 4 postings disclosing compensation.",
   "insights": [
     {
-      "finding": "A total of 66 postings were identified across 56 unique employers.",
+      "finding": "There are 61 relevant postings analysed across 54 unique employers in the market.",
       "evidence": "demand_volume",
       "confidence": "High",
-      "postings_behind_it": 66,
-      "confidence_reason": "based on 66 relevant postings"
+      "postings_behind_it": 61,
+      "confidence_reason": "based on 61 relevant postings"
     },
     {
-      "finding": "Hiring activity is recent, with 25 postings listed in the last 7 days and a median posting age of 10 days.",
-      "evidence": "recency",
-      "confidence": "High",
-      "postings_behind_it": 66,
-      "confidence_reason": "based on 66 relevant postings"
-    },
-    {
-      "finding": "Demand is fragmented among hiring organisations, led by Eurofins GSC IT DC with 4 postings.",
-      "evidence": "employers",
-      "confidence": "High",
-      "postings_behind_it": 66,
-      "confidence_reason": "based on 66 relevant postings"
-    },
-    {
-      "finding": "Bangalore, Karnataka accounts for the vast majority of demand with 59 postings.",
-      "evidence": "locations",
-      "confidence": "High",
-      "postings_behind_it": 66,
-      "confidence_reason": "based on 66 relevant postings"
-    },
-    {
-      "finding": "Pay disclosure is very low, with only 4 of 66 postings revealing compensation details.",
+      "finding": "Pay disclosure is thin, with only 4 postings providing salary information.",
       "evidence": "pay_disclosure",
       "confidence": "High",
-      "postings_behind_it": 66,
-      "confidence_reason": "based on 66 relevant postings"
+      "postings_behind_it": 61,
+      "confidence_reason": "based on 61 relevant postings"
     },
     {
-      "finding": "Among postings disclosing pay, annual salaries span from ₹6.0 L to ₹1.92 Cr, with a median of ₹17.0 L.",
-      "evidence": "salary",
-      "confidence": "Low",
-      "postings_behind_it": 4,
-      "confidence_reason": "only 4 postings disclose pay"
-    },
-    {
-      "finding": "Business Intelligence and Analytics are the top specified skills, each present in 8 postings.",
+      "finding": "SQL is the top requested skill appearing in 6 postings.",
       "evidence": "skills",
-      "confidence": "Medium",
-      "postings_behind_it": 37,
-      "confidence_reason": "skills extracted from 37 postings"
+      "confidence": "Low",
+      "postings_behind_it": 14,
+      "confidence_reason": "skills extracted from 14 postings"
+    },
+    {
+      "finding": "There were 24 postings published in the last 7 days.",
+      "evidence": "recency",
+      "confidence": "High",
+      "postings_behind_it": 61,
+      "confidence_reason": "based on 61 relevant postings"
     }
   ],
   "recommendations": {
@@ -58,39 +37,37 @@
     "salary_band": {
       "currency": "INR",
       "period": "annual",
-      "low": 1237500.0,
-      "high": 6262500.0,
-      "median": 1700000.0,
+      "low": null,
+      "high": null,
+      "median": 1525000.0,
       "based_on_postings": 4,
-      "note": "Only 4 postings disclosed pay: directional only."
+      "note": "Only 4 postings disclosed pay (median ₹15.2 L): too few to recommend a band. Benchmark pay separately before quoting a number."
     },
     "lead_skills": [
-      "Business Intelligence",
-      "Analytics",
       "SQL",
-      "Data Analytics",
-      "Reporting",
-      "Automation"
+      "Python",
+      "Azure",
+      "Apache Spark",
+      "Power BI"
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "Demand is distributed across 56 unique employers actively posting roles, creating competition for qualified talent."
+    "reason": "Many employers are chasing the same profile across a spread of active postings while pay disclosure remains thin."
   },
   "run_notes": {
     "questions_asked": [],
-    "postings_fetched": 70,
-    "duplicates_removed": 4,
-    "irrelevant_removed": 0,
-    "postings_analysed": 66,
+    "postings_fetched": 123,
+    "duplicates_removed": 11,
+    "irrelevant_removed": 51,
+    "postings_analysed": 61,
     "search_attempts": [
       {
         "attempt": 0,
         "title_variants": [
           "Data Analyst",
-          "BI Analyst",
-          "Business Intelligence Analyst",
-          "Business Data Analyst"
+          "Data Analytics Specialist",
+          "Data Analyst - SQL"
         ],
         "country": "in",
         "where": "Bangalore",
@@ -102,11 +79,11 @@
     "broadened": false,
     "below_target": false,
     "assumptions": [
-      "Inferred country as India (in) based on location Bangalore.",
-      "Converted non-annual pay to annual first: {'monthly': 1} (hourly x2080, daily x260, monthly x12)."
+      "Location is Bangalore, India",
+      "Country code is in"
     ],
     "errors": [],
     "data_source": "Adzuna Jobs API (live postings; pay figures exclude Adzuna-predicted salaries)",
-    "generated_at": "2026-12-14T07:56:44+00:00"
+    "generated_at": "2026-12-14T12:25:04+00:00"
   }
 }

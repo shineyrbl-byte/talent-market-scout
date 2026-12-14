@@ -8,8 +8,8 @@
       "pause": {
         "type": "clarify",
         "questions": [
-          "Which type of engineer are you looking for: software, mechanical, civil, electrical, or another field?",
-          "Which city in Texas are you targeting, such as Austin, Houston, Dallas, or remote statewide?"
+          "Which kind of engineer: software, mechanical, civil, or something else?",
+          "Which city or region in Texas?"
         ],
         "round": 1
       },
@@ -21,11 +21,11 @@
   ],
   "questions_asked": [
     {
-      "question": "Which type of engineer are you looking for: software, mechanical, civil, electrical, or another field?",
+      "question": "Which kind of engineer: software, mechanical, civil, or something else?",
       "answer": "software"
     },
     {
-      "question": "Which city in Texas are you targeting, such as Austin, Houston, Dallas, or remote statewide?",
+      "question": "Which city or region in Texas?",
       "answer": "austin"
     }
   ]

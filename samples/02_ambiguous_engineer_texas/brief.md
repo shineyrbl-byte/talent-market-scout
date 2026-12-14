@@ -1,53 +1,46 @@
-# Talent Market Brief: Software Engineer, Austin, TX
+# Talent Market Brief: software engineer, austin
 
 ## Summary
 
-The software engineering market in Austin shows active demand across 83 unique employers with 166 job postings analyzed. Disclosed compensation has a median of $169,050, though pay transparency remains low with only 43 postings providing salary data. AI and Java are among the most frequently requested technical skills.
+The market for software engineers in Austin features 204 postings across 92 unique employers. Pay disclosure is thin with only 49 postings providing salary details.
 
 ## Hiring outlook: **Competitive**
 
-High recent posting volume across 83 employers creates a competitive hiring environment for technical talent.
+Many employers chasing the same profile; pay and ad quality matter.
 
 ## Insights
 
-- The market shows active demand with 166 total job postings analyzed in the region.  
-  *🟢 High confidence · 166 postings · based on 166 relevant postings*
-- Hiring activity is highly recent, with 118 postings published in the last 7 days and a median posting age of 3 days.  
-  *🟢 High confidence · 166 postings · based on 166 relevant postings*
-- Demand spans 83 unique employers, led by Oracle with 21 postings and Visa with 14 postings.  
-  *🟢 High confidence · 166 postings · based on 166 relevant postings*
-- Pay disclosure is low, with only 43 of 166 postings disclosing salary information.  
-  *🟢 High confidence · 166 postings · based on 166 relevant postings*
-- Disclosed salaries show a median of $169,050 with a range spanning from $20,800 to $520,000.  
-  *🟢 High confidence · 43 postings · 43 postings disclose pay and the middle 50% is tight (p75/p25 = 1.26)*
-- AI is the top requested skill appearing in 16 postings, followed by Java in 13 postings.  
-  *🟢 High confidence · 101 postings · skills extracted from 101 postings*
-- Austin, Travis County leads location demand with 78 postings, followed by Tarrytown, Travis County with 61 postings.  
-  *🟢 High confidence · 166 postings · based on 166 relevant postings*
+- There are 204 postings available from 92 unique employers in this market.  
+  *🟢 High confidence · 204 postings · based on 204 relevant postings*
+- Pay disclosure is thin, with compensation available in only 49 out of 204 postings.  
+  *🟢 High confidence · 204 postings · based on 204 relevant postings*
+- The median salary displayed is $169,050.  
+  *🟢 High confidence · 49 postings · 49 postings disclose pay and the middle 50% is tight (p75/p25 = 1.24)*
+- A total of 146 postings were published in the last 7 days.  
+  *🟢 High confidence · 204 postings · based on 204 relevant postings*
 
 ## Recommendations
 
 - **Job title:** Software Engineer
-- **Salary band (annual, USD):** $142,221 to $179,050 (middle 50%), median $169,050, from 43 postings with disclosed pay
-- **Lead the job description with:** AI, Java, NET, Artificial Intelligence, Generative AI, React
+- **Salary band (annual, USD):** $153,000 to $189,000 (middle 50%), median $169,050, from 49 postings with disclosed pay
+- **Lead the job description with:** Java, Linux, .NET, C#, Python, AWS
 
 ## Run notes
 
 **Clarifying questions**
-- Q: Which type of engineer are you looking for: software, mechanical, civil, electrical, or another field?  
+- Q: Which kind of engineer: software, mechanical, civil, or something else?  
   A: software
-- Q: Which city in Texas are you targeting, such as Austin, Houston, Dallas, or remote statewide?  
+- Q: Which city or region in Texas?  
   A: austin
 
-**Postings:** 214 fetched, 31 duplicates removed, 17 off-target titles removed, **166 analysed**
+**Postings:** 304 fetched, 74 duplicates removed, 26 off-target titles removed, **204 analysed**
 
 **Search attempts**
-- Attempt 0: Software Engineer, Software Developer, Full Stack Engineer, Backend Engineer, SDE | Austin, TX (US) | last 30 days | initial plan
+- Attempt 0: software engineer, software developer, software development engineer | Austin (US) | last 30 days | initial plan
 
 **Assumptions**
-- Targeting Austin, Texas based on user follow-up response.
-- Excluded 122 salaries that Adzuna predicted rather than the employer stating them.
-- Converted non-annual pay to annual first: {'monthly': 1} (hourly x2080, daily x260, monthly x12).
-- Dropped 1 implausible salary values.
+- Assumed software engineer based on clarifying answer
+- Assumed Austin city location based on clarifying answer
+- Excluded 155 salaries that Adzuna predicted rather than the employer stating them.
 
-*Source: Adzuna Jobs API (live postings; pay figures exclude Adzuna-predicted salaries). Generated 2026-12-14T07:59:20+00:00.*
+*Source: Adzuna Jobs API (live postings; pay figures exclude Adzuna-predicted salaries). Generated 2026-12-14T12:25:42+00:00.*

@@ -1,56 +1,35 @@
 {
-  "role": "Software Engineer",
-  "location": "Austin, TX",
-  "summary": "The software engineering market in Austin shows active demand across 83 unique employers with 166 job postings analyzed. Disclosed compensation has a median of $169,050, though pay transparency remains low with only 43 postings providing salary data. AI and Java are among the most frequently requested technical skills.",
+  "role": "software engineer",
+  "location": "austin",
+  "summary": "The market for software engineers in Austin features 204 postings across 92 unique employers. Pay disclosure is thin with only 49 postings providing salary details.",
   "insights": [
     {
-      "finding": "The market shows active demand with 166 total job postings analyzed in the region.",
+      "finding": "There are 204 postings available from 92 unique employers in this market.",
       "evidence": "demand_volume",
       "confidence": "High",
-      "postings_behind_it": 166,
-      "confidence_reason": "based on 166 relevant postings"
+      "postings_behind_it": 204,
+      "confidence_reason": "based on 204 relevant postings"
     },
     {
-      "finding": "Hiring activity is highly recent, with 118 postings published in the last 7 days and a median posting age of 3 days.",
-      "evidence": "recency",
-      "confidence": "High",
-      "postings_behind_it": 166,
-      "confidence_reason": "based on 166 relevant postings"
-    },
-    {
-      "finding": "Demand spans 83 unique employers, led by Oracle with 21 postings and Visa with 14 postings.",
-      "evidence": "employers",
-      "confidence": "High",
-      "postings_behind_it": 166,
-      "confidence_reason": "based on 166 relevant postings"
-    },
-    {
-      "finding": "Pay disclosure is low, with only 43 of 166 postings disclosing salary information.",
+      "finding": "Pay disclosure is thin, with compensation available in only 49 out of 204 postings.",
       "evidence": "pay_disclosure",
       "confidence": "High",
-      "postings_behind_it": 166,
-      "confidence_reason": "based on 166 relevant postings"
+      "postings_behind_it": 204,
+      "confidence_reason": "based on 204 relevant postings"
     },
     {
-      "finding": "Disclosed salaries show a median of $169,050 with a range spanning from $20,800 to $520,000.",
+      "finding": "The median salary displayed is $169,050.",
       "evidence": "salary",
       "confidence": "High",
-      "postings_behind_it": 43,
-      "confidence_reason": "43 postings disclose pay and the middle 50% is tight (p75/p25 = 1.26)"
+      "postings_behind_it": 49,
+      "confidence_reason": "49 postings disclose pay and the middle 50% is tight (p75/p25 = 1.24)"
     },
     {
-      "finding": "AI is the top requested skill appearing in 16 postings, followed by Java in 13 postings.",
-      "evidence": "skills",
+      "finding": "A total of 146 postings were published in the last 7 days.",
+      "evidence": "recency",
       "confidence": "High",
-      "postings_behind_it": 101,
-      "confidence_reason": "skills extracted from 101 postings"
-    },
-    {
-      "finding": "Austin, Travis County leads location demand with 78 postings, followed by Tarrytown, Travis County with 61 postings.",
-      "evidence": "locations",
-      "confidence": "High",
-      "postings_behind_it": 166,
-      "confidence_reason": "based on 166 relevant postings"
+      "postings_behind_it": 204,
+      "confidence_reason": "based on 204 relevant postings"
     }
   ],
   "recommendations": {
@@ -58,52 +37,50 @@
     "salary_band": {
       "currency": "USD",
       "period": "annual",
-      "low": 142220.75,
-      "high": 179050.0,
+      "low": 153000.0,
+      "high": 189000.0,
       "median": 169050.0,
-      "based_on_postings": 43,
+      "based_on_postings": 49,
       "note": null
     },
     "lead_skills": [
-      "AI",
       "Java",
-      "NET",
-      "Artificial Intelligence",
-      "Generative AI",
-      "React"
+      "Linux",
+      ".NET",
+      "C#",
+      "Python",
+      "AWS"
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "High recent posting volume across 83 employers creates a competitive hiring environment for technical talent."
+    "reason": "Many employers chasing the same profile; pay and ad quality matter."
   },
   "run_notes": {
     "questions_asked": [
       {
-        "question": "Which type of engineer are you looking for: software, mechanical, civil, electrical, or another field?",
+        "question": "Which kind of engineer: software, mechanical, civil, or something else?",
         "answer": "software"
       },
       {
-        "question": "Which city in Texas are you targeting, such as Austin, Houston, Dallas, or remote statewide?",
+        "question": "Which city or region in Texas?",
         "answer": "austin"
       }
     ],
-    "postings_fetched": 214,
-    "duplicates_removed": 31,
-    "irrelevant_removed": 17,
-    "postings_analysed": 166,
+    "postings_fetched": 304,
+    "duplicates_removed": 74,
+    "irrelevant_removed": 26,
+    "postings_analysed": 204,
     "search_attempts": [
       {
         "attempt": 0,
         "title_variants": [
-          "Software Engineer",
-          "Software Developer",
-          "Full Stack Engineer",
-          "Backend Engineer",
-          "SDE"
+          "software engineer",
+          "software developer",
+          "software development engineer"
         ],
         "country": "us",
-        "where": "Austin, TX",
+        "where": "Austin",
         "max_days_old": 30,
         "title_only": true,
         "change": "initial plan"
@@ -112,13 +89,12 @@
     "broadened": false,
     "below_target": false,
     "assumptions": [
-      "Targeting Austin, Texas based on user follow-up response.",
-      "Excluded 122 salaries that Adzuna predicted rather than the employer stating them.",
-      "Converted non-annual pay to annual first: {'monthly': 1} (hourly x2080, daily x260, monthly x12).",
-      "Dropped 1 implausible salary values."
+      "Assumed software engineer based on clarifying answer",
+      "Assumed Austin city location based on clarifying answer",
+      "Excluded 155 salaries that Adzuna predicted rather than the employer stating them."
     ],
     "errors": [],
     "data_source": "Adzuna Jobs API (live postings; pay figures exclude Adzuna-predicted salaries)",
-    "generated_at": "2026-12-14T07:59:20+00:00"
+    "generated_at": "2026-12-14T12:25:42+00:00"
   }
 }
