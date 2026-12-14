@@ -35,9 +35,12 @@ Clarifying questions already asked and the user's answers:
 PLAN = """You plan a job-board search to measure the hiring market for one role.
 
 Return:
-- title_variants: 2-5 job titles employers really use for this role in this market,
-  most common first. Keep them specific to the role; include common abbreviations or
-  regional variants. Fold seniority into titles only if the user asked for one level.
+- title_variants: 2-5 job titles employers really use for THIS SAME JOB in this market,
+  most common first: synonyms, abbreviations or regional wording only. Test each one: a
+  person hired under that title must do essentially the same work. Do NOT add adjacent or
+  broader roles (for "Data Analyst": "Business Analyst", "Data Scientist" and "MIS
+  Executive" are different jobs). The role's own words should appear in most variants.
+  Fold seniority into titles only if the user asked for one level.
 - where: the city or region exactly as Adzuna would recognise it, or "" for the whole country.
 - max_days_old: 30 unless the role is niche (then 60).
 - target_postings: 100-300 for common roles, 40-80 for niche roles.
@@ -71,7 +74,8 @@ How to work:
 
 BROADEN_TITLES = """A job search returned too few postings. Suggest up to 4 additional job
 titles that employers use for the SAME role (synonyms, adjacent wording, less formal
-titles). Do not repeat existing titles and do not drift into different jobs.
+titles). Do not repeat existing titles and do not drift into adjacent jobs: someone
+hired under the new title must do essentially the same work.
 
 Role: {role}
 Existing titles: {titles}
