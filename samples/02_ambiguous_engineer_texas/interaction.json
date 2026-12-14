@@ -1,0 +1,32 @@
+{
+  "request": {
+    "role": "Engineer",
+    "location": "Texas"
+  },
+  "pauses": [
+    {
+      "pause": {
+        "type": "clarify",
+        "questions": [
+          "Which type of engineer are you looking for: software, mechanical, civil, electrical, or another field?",
+          "Which city in Texas are you targeting, such as Austin, Houston, Dallas, or remote statewide?"
+        ],
+        "round": 1
+      },
+      "answer": [
+        "software",
+        "austin"
+      ]
+    }
+  ],
+  "questions_asked": [
+    {
+      "question": "Which type of engineer are you looking for: software, mechanical, civil, electrical, or another field?",
+      "answer": "software"
+    },
+    {
+      "question": "Which city in Texas are you targeting, such as Austin, Houston, Dallas, or remote statewide?",
+      "answer": "austin"
+    }
+  ]
+}
