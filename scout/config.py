@@ -39,6 +39,7 @@ class Settings:
     max_pages_per_call: int    # Adzuna pages (50 results each) one tool call may request
     http_timeout: float
     http_retries: int
+    llm_timeout: float         # seconds per LLM call
 
 
 def get_settings() -> Settings:
@@ -55,6 +56,7 @@ def get_settings() -> Settings:
         max_pages_per_call=_int("MAX_PAGES_PER_CALL", 4),
         http_timeout=float(os.getenv("HTTP_TIMEOUT", "15")),
         http_retries=_int("HTTP_RETRIES", 4),
+        llm_timeout=float(os.getenv("LLM_TIMEOUT", "60")),
     )
 
 # Used only when the LLM is unavailable, so intake can still map common locations.

@@ -31,7 +31,10 @@ def chat_model(name: str):
     if _factory is not None:
         return _factory(name)
     from langchain.chat_models import init_chat_model
-    return init_chat_model(name, temperature=0)
+    s = get_settings()
+    # A hard timeout so a stuck or rate-limited provider fails fast and our own
+    # retry/fallback logic takes over, instead of the run hanging.
+    return init_chat_model(name, temperature=0, timeout=s.llm_timeout, max_retries=2)
 
 
 def _require(schema: type[BaseModel]) -> Callable[[Any], Any]:
